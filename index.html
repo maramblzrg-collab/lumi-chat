@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="splash" class="splash">
+    <img src="logo.png" alt="Lumi Chat" class="splash-logo" onerror="this.style.display='none'" />
+    <p>Lumi Chat</p>
+  </div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <img src="logo.png" alt="" class="header-logo" onerror="this.style.display='none'" />
+        <h1>Lumi Chat</h1>
+      </div>
+      <div class="header-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+        </select>
+        <button id="scanQrBtn" class="btn-gold" type="button">مسح QR</button>
+        <img id="headerAvatar" src="logo.png" alt="" class="header-avatar" onerror="this.style.display='none'" />
+        <span id="userBadge" class="badge">زائر</span>
+      </div>
+    </header>
+
+    <main id="view-chats" class="view active">
+      <h2 id="t-chatsTitle">المحادثات</h2>
+
+      <div class="hub-grid">
+        <button class="hub-btn" data-type="group" type="button">
+          <span id="t-typeGroup">مجموعات</span>
+          <small id="count-group">0</small>
+        </button>
+        <button class="hub-btn" data-type="public" type="button">
+          <span id="t-typePublic">محادثة عامة</span>
+          <small id="count-public">0</small>
+        </button>
+        <button class="hub-btn" data-type="direct" type="button">
+          <span id="t-typeDirect">محادثة مباشرة</span>
+          <small id="count-direct">0</small>
+        </button>
+        <button class="hub-btn" data-type="phone" type="button">
+          <span id="t-typePhone">مراسلة بالرقم</span>
+          <small id="count-phone">0</small>
+        </button>
+      </div>
+
+      <section id="categoryPanel" class="card-form">
+        <div class="section-top">
+          <h3 id="categoryTitle">مجموعات</h3>
+          <button id="toggleCreateBtn" class="btn-gold" type="button">+ جديد</button>
+        </div>
+
+        <form id="createChatForm" class="card-form hidden">
+          <input id="newChatName" type="text" placeholder="اسم المحادثة أو المجموعة" required />
+          <label class="avatar-picker">
+            <img id="newChatPreview" src="logo.png" alt="" onerror="this.style.display='none'" />
+            <span id="t-pickChatPhoto">اختيار صورة للمحادثة</span>
+            <input id="newChatPhoto" type="file" accept="image/*" hidden />
+          </label>
+          <button type="submit" class="btn-primary" id="t-createBtn">إنشاء</button>
+        </form>
+
+        <ul id="chatsList" class="list"></ul>
+      </section>
+    </main>
+
+    <main id="view-camera" class="view">
+      <h2 id="t-camTitle">محادثة بالكاميرا</h2>
+      <div class="card-form">
+        <video id="camVideo" autoplay playsinline muted class="cam-video"></video>
+        <div class="row-gap">
+          <button id="startCamBtn" class="btn-gold" type="button">تشغيل الكاميرا</button>
+          <button id="stopCamBtn" class="btn-ghost" type="button">إيقاف</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-calls" class="view">
+      <h2 id="t-callsTitle">الاتصال</h2>
+      <div class="dialer-card">
+        <input id="dialNumber" type="tel" placeholder="رقم الهاتف" />
+        <div class="keypad" id="keypad">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="*">*</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="#">#</button>
+        </div>
+        <div class="dialer-actions">
+          <button id="startCallBtn" class="btn-gold" type="button">اتصال</button>
+          <a id="smsLink" class="btn-outline" href="sms:">SMS</a>
+          <button id="clearDialBtn" class="btn-ghost" type="button">مسح</button>
+        </div>
+      </div>
+
+      <div id="incomingBox" class="incoming-card hidden">
+        <strong id="incomingLabel">مكالمة واردة</strong>
+        <div class="dialer-actions">
+          <button id="answerFirstBtn" class="btn-gold" type="button">ردّ أولاً</button>
+          <button id="declineCallBtn" class="btn-ghost" type="button">رفض</button>
+        </div>
+      </div>
+
+      <ul id="callsList" class="list"></ul>
+    </main>
+
+    <main id="view-account" class="view">
+      <h2 id="t-accTitle">الحساب والبحث</h2>
+      <form id="accountForm" class="card-form">
+        <label class="avatar-picker">
+          <img id="avatarPreview" src="logo.png" alt="" onerror="this.style.display='none'" />
+          <span id="t-pickAccPhoto">إضافة / تغيير صورة الحساب</span>
+          <input id="accAvatarInput" type="file" accept="image/*" hidden />
+        </label>
+        <input id="accName" type="text" placeholder="اسم الحساب" required />
+        <input id="accHandle" type="text" placeholder="@username" required />
+        <button type="submit" class="btn-primary" id="t-saveAcc">حفظ الحساب</button>
+      </form>
+
+      <div class="card-form">
+        <h3 id="t-findAcc">البحث عن حساب</h3>
+        <div class="row-gap">
+          <input id="searchAccountInput" type="text" placeholder="اكتبي اسم الحساب..." />
+          <button id="searchAccountBtn" class="btn-gold" type="button">بحث</button>
+        </div>
+        <div id="searchAccountResult" class="search-result"></div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-target="view-chats" class="nav-btn active" type="button" id="nav-chats">المحادثات</button>
+      <button data-target="view-camera" class="nav-btn" type="button" id="nav-camera">كاميرا</button>
+      <button data-target="view-calls" class="nav-btn" type="button" id="nav-calls">الاتصال</button>
+      <button data-target="view-account" class="nav-btn" type="button" id="nav-account">حسابي</button>
+    </nav>
+  </div>
+
+  <section id="chatModal" class="chat-fullscreen hidden">
+    <header class="chat-fs-header">
+      <div class="brand">
+        <img id="modalChatAvatar" src="logo.png" alt="" class="header-avatar" onerror="this.style.display='none'" />
+        <div>
+          <strong id="modalChatTitle">محادثة</strong>
+          <small id="modalChatType" class="muted-light"></small>
+        </div>
+      </div>
+      <button id="closeModalChatBtn" class="btn-gold" type="button">رجوع</button>
+    </header>
+    <div id="modalMessages" class="chat-fs-messages"></div>
+    <form id="modalMessageForm" class="msg-form chat-fs-form">
+      <input id="modalMessageInput" type="text" placeholder="اكتبي رسالة..." required />
+      <button type="submit" class="btn-primary">إرسال</button>
+    </form>
+  </section>
+
+  <div id="qrScanModal" class="chat-fullscreen hidden">
+    <header class="chat-fs-header">
+      <strong>مسح QR كود</strong>
+      <button id="closeScanBtn" class="btn-gold" type="button">إغلاق</button>
+    </header>
+    <div class="chat-fs-messages">
+      <video id="qrVideo" autoplay playsinline muted class="cam-video"></video>
+      <p id="qrStatus" class="msg">وجّهي الكاميرا نحو رمز QR، أو الصقي الرابط أدناه للفتح المباشر.</p>
+      <input id="manualQrInput" type="url" placeholder="https://..." />
+      <button id="openManualQrBtn" class="btn-primary" type="button">فتح الرابط</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
